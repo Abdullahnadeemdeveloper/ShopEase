@@ -1,4 +1,5 @@
 
+import { useMemo } from "react";
 import { useSelector } from "react-redux";
 
 const CartSummary = () => {
@@ -6,15 +7,19 @@ const CartSummary = () => {
     (state) => state.cart.cartItems
   );
 
-  const totalQuantity = cartItems.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const totalQuantity = useMemo(() => {
+    return cartItems.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
+  }, [cartItems]);
 
-  const totalPrice = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
+  const totalPrice = useMemo(() => {
+    return cartItems.reduce(
+      (total, item) => total + item.price * item.quantity,
+      0
+    );
+  }, [cartItems]);
 
   return (
     <div className="bg-white shadow-md rounded-lg p-6 mt-8">

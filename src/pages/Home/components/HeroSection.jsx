@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function HeroSection() {
   return (
 
-    <section className="bg-blue-50 py-20 px-8 text-center pt-40!">
+    <section className="bg-blue-50 py-20 px-8 text-center pt-60!">
 
       <h1 className="text-4xl font-bold text-gray-900">
         Welcome to ShopEase

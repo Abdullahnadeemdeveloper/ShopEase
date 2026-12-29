@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { getProducts } from "../../services/productService";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import Button from "../../components/Button/Button";
@@ -40,12 +40,12 @@ const Products = () => {
     return matchSearch && matchCategory;
   });
 
-  const clearFilters = () => {
+  // useCallback
+  const clearFilters = useCallback(() => {
     setSearch("");
     setCategory("all");
-  };
+  }, []);
 
- 
   if (loading) {
     return (
       <div className="text-center py-20">
@@ -56,7 +56,6 @@ const Products = () => {
     );
   }
 
- 
   if (error) {
     return (
       <div className="text-center py-20">
@@ -68,13 +67,12 @@ const Products = () => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 pt-30!">
 
       <h1 className="text-3xl font-bold mb-6 text-center">
         All Products
       </h1>
 
-      
       <div className="flex justify-center flex-col md:flex-row gap-4 mb-10 mt-10">
 
         <input
@@ -105,7 +103,6 @@ const Products = () => {
 
       </div>
 
-      
       {filteredProducts.length === 0 ? (
         <div className="text-center py-16">
           <h2 className="text-2xl font-semibold text-gray-600">
@@ -118,7 +115,6 @@ const Products = () => {
         </div>
       ) : (
 
-       
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
           {filteredProducts.map((product) => (

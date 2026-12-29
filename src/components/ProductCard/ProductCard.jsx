@@ -1,4 +1,5 @@
 
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import Button from "../Button/Button";
 import { useDispatch } from "react-redux";
@@ -52,4 +53,4 @@ function ProductCard({ products }) {
   );
 }
 
-export default ProductCard;
+export default memo(ProductCard);
